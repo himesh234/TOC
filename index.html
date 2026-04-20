@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Language Analyzer</h1>
+  <p class="subtitle">Regex → NFA/DFA → PDA → Turing Machine</p>
+
+  <div class="input-section">
+    <div class="input-row">
+      <div class="input-group">
+        <label>Regular Expression</label>
+        <input type="text" id="regexInput" placeholder="e.g. (a|b)*abb" value="(a|b)*abb">
+      </div>
+      <div class="input-group">
+        <label>Input String</label>
+        <input type="text" id="stringInput" placeholder="e.g. aabb" value="aabb">
+      </div>
+      <div class="input-group" style="max-width:140px">
+        <label>Language Type</label>
+        <select id="langType">
+          <option value="regular">Regular</option>
+          <option value="cfg">Context-Free</option>
+          <option value="turing">Turing</option>
+        </select>
+      </div>
+      <button class="btn" onclick="analyze()">Analyze</button>
+    </div>
+    <div class="presets">
+      <span>Presets:</span>
+      <button class="preset-btn" onclick="loadPreset('regex_abb')">ends with abb</button>
+      <button class="preset-btn" onclick="loadPreset('regex_ab')">a*b*</button>
+      <button class="preset-btn" onclick="loadPreset('cfg_anbn')">aⁿbⁿ (CFG)</button>
+      <button class="preset-btn" onclick="loadPreset('turing_palindrome')">Palindrome (TM)</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="regular" onclick="switchTab('regular')">① Regular (NFA/DFA)</button>
+    <button class="tab" data-tab="cfg" onclick="switchTab('cfg')">② Context-Free (PDA)</button>
+    <button class="tab" data-tab="turing" onclick="switchTab('turing')">③ Turing Machine</button>
+  </div>
+
+  <!-- REGULAR PANEL -->
+  <div class="panel active" id="panel-regular">
+    <div id="regular-content">
+      <div class="empty-msg">Click "Analyze" to start</div>
+    </div>
+  </div>
+
+  <!-- CFG/PDA PANEL -->
+  <div class="panel" id="panel-cfg">
+    <div id="cfg-content">
+      <div class="empty-msg">Select "Context-Free" and click "Analyze"</div>
+    </div>
+  </div>
+
+  <!-- TURING PANEL -->
+  <div class="panel" id="panel-turing">
+    <div id="turing-content">
+      <div class="empty-msg">Select "Turing Machine" and click "Analyze"</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
